@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kemceekakes – Bakery in Lugbe, Abuja</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5ede3;
+    --brown-dark: #4a1e0f;
+    --brown-mid: #6b3a24;
+    --brown-bg: #5c2d1a;
+    --gold: #c8922a;
+    --gold-light: #d4a843;
+    --pink: #c95f72;
+    --pink-dark: #b84d61;
+    --white: #ffffff;
+    --card-bg: #ffffff;
+    --text-muted: #8a7060;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--brown-dark);
+    max-width: 480px;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+
+  /* STICKY NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    box-shadow: 0 2px 8px rgba(74,30,15,0.08);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--brown-dark);
+  }
+
+  .btn-order-nav {
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 22px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn-order-nav:hover { background: var(--pink-dark); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.45) 100%),
+      url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px 24px 50px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--brown-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    width: fit-content;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    line-height: 1.05;
+    color: var(--white);
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.92);
+    line-height: 1.55;
+    margin-bottom: 32px;
+  }
+
+  .hero-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .btn-primary {
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 18px 28px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--pink-dark); }
+
+  .btn-secondary {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255,255,255,0.7);
+    border-radius: 14px;
+    padding: 16px 28px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+  .hero-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+  }
+
+  .stars { font-size: 1.3rem; }
+  .rating-text { font-size: 1rem; font-weight: 400; }
+
+  /* SECTION LABEL */
+  .section-label {
+    display: inline-block;
+    border: 1.5px solid var(--pink);
+    color: var(--pink);
+    border-radius: 50px;
+    padding: 7px 22px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  /* WHY SECTION */
+  .section-why {
+    background: var(--cream);
+    padding: 60px 24px 40px;
+    text-align: center;
+  }
+
+  .section-why h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--brown-dark);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-why p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 36px;
+  }
+
+  /* FEATURE CARDS */
+  .feature-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .feature-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-align: left;
+  }
+
+  .feature-icon {
+    width: 58px; height: 58px;
+    background: var(--gold);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    margin-bottom: 16px;
+  }
+
+  .feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--brown-dark);
+    margin-bottom: 10px;
+  }
+
+  .feature-card p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* CREATIONS SECTION */
+  .section-creations {
+    background: var(--cream);
+    padding: 60px 24px 50px;
+    text-align: center;
+  }
+
+  .section-creations h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--brown-dark);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .section-creations .sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+
+  .cake-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .cake-card {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+  }
+
+  .cake-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    min-height: 250px;
+    object-fit: cover;
+  }
+
+  .cake-card-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+    padding: 24px 20px 22px;
+    text-align: left;
+  }
+
+  .cake-card-overlay h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: white;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .cake-card-overlay p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* REVIEWS */
+  .section-reviews {
+    background: var(--cream);
+    padding: 50px 24px;
+  }
+
+  .section-reviews .label-row {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .review-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 24px 22px;
+    margin-bottom: 16px;
+  }
+
+  .review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+
+  .review-stars { font-size: 1.2rem; }
+
+  .review-quote {
+    font-size: 2.5rem;
+    color: var(--pink);
+    opacity: 0.3;
+    line-height: 1;
+  }
+
+  .review-text {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--brown-dark);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .review-divider {
+    height: 1px;
+    background: #e8ddd5;
+    margin-bottom: 16px;
+  }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .reviewer-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--pink);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .reviewer-name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--brown-dark);
+  }
+
+  .reviewer-time {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  /* CONTACT / CTA */
+  .section-contact {
+    background: var(--brown-bg);
+    padding: 60px 24px 50px;
+    color: white;
+  }
+
+  .section-contact .label-wrap {
+    margin-bottom: 20px;
+  }
+
+  .section-contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+
+  .section-contact h2 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .section-contact .tagline {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.65;
+    margin-bottom: 36px;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-bottom: 32px;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .contact-icon-wrap {
+    width: 46px; height: 46px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .contact-label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .contact-value {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+  }
+
+  .btn-call {
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 18px 28px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    text-decoration: none;
+    width: 100%;
+    transition: background 0.2s;
+    margin-bottom: 14px;
+  }
+  .btn-call:hover { background: var(--pink-dark); }
+
+  .map-wrap {
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 28px;
+    height: 260px;
+  }
+
+  .map-wrap iframe {
+    width: 100%; height: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--brown-bg);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 28px 24px 36px;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  footer .foot-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+  }
+
+  footer .foot-logo span { font-size: 18px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-icon">🎂</div>
+    <span class="logo-text">Kemceekakes</span>
+  </a>
+  <a class="btn-order-nav" href="tel:08066578248">
+    📞 Order Now
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Bakery in Lugbe, Abuja</div>
+  <h1>Cakes baked with <em>love,</em> for your sweetest moments.</h1>
+  <p class="hero-sub">From dreamy wedding tiers to playful birthday treats — Kemceekakes turns your celebrations into unforgettable memories, one slice at a time.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="tel:08066578248">📞 Place an Order</a>
+    <a class="btn-secondary" href="#creations">Explore Our Cakes</a>
+  </div>
+  <div class="hero-rating">
+    <span class="stars">⭐⭐⭐⭐⭐</span>
+    <span class="rating-text">4.4 · Loved by our customers</span>
+  </div>
+</section>
+
+<!-- WHY KEMCEEKAKES -->
+<section class="section-why">
+  <span class="section-label">Why Kemceekakes</span>
+  <h2>A bakery that feels like home</h2>
+  <p>For years, families across Abuja have trusted us to bake the centerpiece of their happiest moments — and we wouldn't have it any other way.</p>
+
+  <div class="feature-cards">
+    <div class="feature-card">
+      <div class="feature-icon">🎂</div>
+      <h3>Custom Cakes</h3>
+      <p>Birthdays, weddings, anniversaries — designed exactly the way you imagine.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">❤️</div>
+      <h3>Made With Love</h3>
+      <p>Every cake is hand-crafted with the freshest ingredients and a personal touch.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🚚</div>
+      <h3>Delivery &amp; Takeaway</h3>
+      <p>Fresh to your doorstep or ready to pick up — available anywhere in Abuja.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CREATIONS -->
+<section class="section-creations" id="creations">
+  <span class="section-label">Our Creations</span>
+  <h2>Cakes for every celebration</h2>
+  <p class="sub">Each one freshly baked, beautifully designed, and unforgettably delicious.</p>
+
+  <div class="cake-cards">
+    <div class="cake-card">
+      <img src="wedding.jpg" alt="Wedding Cakes" style="width:100%;display:block;height:auto;">
+      <div class="cake-card-overlay">
+        <h3>Wedding Cakes</h3>
+        <p>Elegant tiers for your perfect day.</p>
+      </div>
+    </div>
+    <div class="cake-card">
+      <img src="milestone.jpg" alt="Milestone Birthdays" style="width:100%;display:block;height:auto;">
+      <div class="cake-card-overlay">
+        <h3>Milestone Birthdays</h3>
+        <p>Showstopping designs to celebrate every special year.</p>
+      </div>
+    </div>
+    <div class="cake-card">
+      <img src="themed.jpg" alt="Themed &amp; Kids' Cakes" style="width:100%;display:block;height:auto;">
+      <div class="cake-card-overlay">
+        <h3>Themed &amp; Kids' Cakes</h3>
+        <p>Playful, custom-themed cakes that bring any idea to life.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section-reviews">
+  <div class="label-row">
+    <span class="section-label">What Customers Say</span>
+  </div>
+
+  <div class="review-card">
+    <div class="review-top">
+      <div class="review-stars">⭐⭐⭐⭐⭐</div>
+      <div class="review-quote">"</div>
+    </div>
+    <p class="review-text">"Great cake. Great baker. 5 stars. The taste was just as wonderful as it looked!"</p>
+    <div class="review-divider"></div>
+    <div class="reviewer">
+      <div class="reviewer-avatar">K</div>
+      <div>
+        <div class="reviewer-name">Kamaro</div>
+        <div class="reviewer-time">a year ago</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="review-card">
+    <div class="review-top">
+      <div class="review-stars">⭐⭐⭐⭐⭐</div>
+      <div class="review-quote">"</div>
+    </div>
+    <p class="review-text">"They didn't disappoint, and the cake was exquisite. 😄 Will definitely be ordering again soon."</p>
+    <div class="review-divider"></div>
+    <div class="reviewer">
+      <div class="reviewer-avatar">O</div>
+      <div>
+        <div class="reviewer-name">Olawande Bidemi</div>
+        <div class="reviewer-time">4 years ago</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / CTA -->
+<section class="section-contact">
+  <h2>Life is <em>sweet.</em></h2>
+  <p class="tagline">We'd love to meet you. Walk in, give us a call, or order ahead for delivery and takeaway anywhere in Abuja.</p>
+
+  <div class="contact-info">
+    <div class="contact-row">
+      <div class="contact-icon-wrap">📍</div>
+      <div>
+        <div class="contact-label">Our Bakery</div>
+        <div class="contact-value">No 5 Eternity Avenue, Redeemer Estate Pyakasa, Lugbe 900107, FCT, Abuja</div>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-icon-wrap">📞</div>
+      <div>
+        <div class="contact-label">Call to Order</div>
+        <div class="contact-value">0806 657 8248</div>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-icon-wrap">🕐</div>
+      <div>
+        <div class="contact-label">Opening Hours</div>
+        <div class="contact-value">Open daily · Closes 9:00 PM</div>
+      </div>
+    </div>
+  </div>
+
+  <a class="btn-call" href="tel:08066578248">📞 Call Now</a>
+  <a href="https://www.instagram.com/kemceekakes?igsh=bmViNXJoejRvaWdm" target="_blank" rel="noopener"
+     style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:18px 28px;border-radius:14px;font-size:1.1rem;font-weight:700;color:white;text-decoration:none;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);margin-bottom:14px;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="white">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </svg>
+    Follow us on Instagram
+  </a>
+
+  <div class="map-wrap">
+    <iframe
+      src="https://maps.google.com/maps?q=No+5+Eternity+Avenue+Redeemer+Estate+Pyakasa+Lugbe+Abuja&output=embed"
+      allowfullscreen
+      loading="lazy"
+      title="Kemceekakes Location">
+    </iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">
+    <span>🎂</span>
+    <span>© 2026 Kemceekakes. Baked with love in Abuja.</span>
+  </div>
+  <div>No 5 Eternity Avenue, Lugbe · 0806 657 8248</div>
+  <div style="margin-top:14px;">
+    <a href="https://www.instagram.com/kemceekakes?igsh=bmViNXJoejRvaWdm" target="_blank" rel="noopener"
+       style="display:inline-flex;align-items:center;gap:8px;color:white;text-decoration:none;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);padding:12px 20px;border-radius:50px;font-size:0.95rem;font-weight:700;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+      </svg>
+      Follow us on Instagram
+    </a>
+  </div>
+</footer>
+
+</body>
+</html>
